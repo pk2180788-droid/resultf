@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 
 
 class Command(BaseCommand):
-    help = "Create an admin user using environment variables"
+    help = "Create admin account using environment variables"
 
     def handle(self, *args, **kwargs):
         User = get_user_model()
@@ -15,9 +15,7 @@ class Command(BaseCommand):
 
         if not username or not password:
             self.stdout.write(
-                self.style.ERROR(
-                    "ADMIN_USERNAME and ADMIN_PASSWORD are required"
-                )
+                self.style.ERROR("ADMIN_USERNAME and ADMIN_PASSWORD are required")
             )
             return
 
@@ -30,7 +28,7 @@ class Command(BaseCommand):
         User.objects.create_superuser(
             username=username,
             email=email,
-            password=password,
+            password=password
         )
 
         self.stdout.write(
